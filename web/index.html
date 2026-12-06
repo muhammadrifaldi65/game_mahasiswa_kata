@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampus Kata — Download Game Android | Kelompok 1 Studio</title>
+  <meta name="description" content="Unduh Kampus Kata untuk Android. Game edukasi teka-teki istilah IT bergaya visual novel karya Kelompok 1 Studio — lengkap dengan animasi bicara, Kartu Skip Semester, sistem IPK Cum Laude, dan reward Wisuda!" />
+  <link rel="icon" type="image/png" href="assets2/ui/android/icon_512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b2220;
+      --bg-dark: #0e2b28;
+      --bg-card: #123632;
+      --emerald: #1d9676;
+      --emerald-bright: #28b992;
+      --emerald-soft: rgba(29, 150, 118, 0.16);
+      --gold: #f7c846;
+      --gold-deep: #c99214;
+      --gold-text: #362204;
+      --ivory: #fffdf7;
+      --ivory-muted: #d7eee6;
+      --ink-muted: #9bc2b6;
+      --border-soft: rgba(247, 200, 70, 0.24);
+      --border-emerald: rgba(40, 185, 146, 0.32);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-lg: 0 24px 60px rgba(3, 14, 13, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--ivory);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 34, 32, 0.84);
+      border-bottom: 1px solid rgba(40, 185, 146, 0.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title { font-size: 1.08rem; color: var(--ivory); }
+    .brand-sub { font-size: 0.72rem; color: var(--gold); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ivory-muted);
+    }
+
+    .nav-links a:hover { color: var(--gold); transition: color 0.2s; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: translateY(1px) scale(0.99); }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffd866 0%, #f4be2d 100%);
+      color: var(--gold-text);
+      padding: 13px 22px;
+      box-shadow: 0 8px 24px rgba(247, 200, 70, 0.28), inset 0 -3px 0 rgba(145, 97, 6, 0.35);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(247, 200, 70, 0.38), inset 0 -3px 0 rgba(145, 97, 6, 0.35);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #27b992 0%, #178669 100%);
+      color: #ffffff;
+      padding: 15px 26px;
+      box-shadow: 0 10px 26px rgba(29, 150, 118, 0.35), inset 0 -3px 0 rgba(7, 66, 51, 0.4);
+    }
+
+    .btn-emerald:hover { transform: translateY(-2px); }
+
+    .btn-outline {
+      background: rgba(255, 253, 247, 0.06);
+      color: var(--ivory);
+      border: 1.5px solid rgba(255, 253, 247, 0.22);
+      padding: 14px 22px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 253, 247, 0.12);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-lg { padding: 16px 28px; font-size: 1.02rem; border-radius: 16px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 64px 0 84px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 32%, rgba(247, 200, 70, 0.18), transparent 48%),
+        radial-gradient(circle at 20% 20%, rgba(40, 185, 146, 0.22), transparent 52%),
+        linear-gradient(180deg, rgba(11, 34, 32, 0.84) 0%, rgba(11, 34, 32, 0.94) 72%, #0b2220 100%),
+        url("assets2/background/Hallway.png") center/cover no-repeat;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(247, 200, 70, 0.14);
+      border: 1px solid rgba(247, 200, 70, 0.45);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffe285 0%, #f7c846 48%, #5cf0c4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--ivory-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .specs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 540px;
+    }
+
+    .spec-chip {
+      background: rgba(18, 54, 50, 0.75);
+      border: 1px solid var(--border-emerald);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .spec-chip strong { display: block; font-size: 0.95rem; color: var(--ivory); }
+    .spec-chip small { font-size: 0.72rem; color: var(--ink-muted); }
+
+    /* Phone Stage Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 318px;
+      border-radius: 38px;
+      padding: 12px;
+      background: linear-gradient(160deg, #275852 0%, #0d2523 100%);
+      border: 2.5px solid rgba(247, 200, 70, 0.65);
+      box-shadow: var(--shadow-lg), 0 0 60px rgba(247, 200, 70, 0.16);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 550px;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(13, 35, 58, 0.55) 0%, rgba(11, 34, 32, 0.92) 78%),
+        url("assets2/background/Rooftop.png") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px 16px;
+    }
+
+    .phone-notch {
+      width: 84px;
+      height: 18px;
+      background: #0a1b19;
+      border-radius: 999px;
+      margin: 0 auto 8px;
+    }
+
+    .screen-top-tag {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .screen-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sunburst-spin {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      top: 10px;
+      opacity: 0.65;
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+    }
+
+    .grad-hero-img {
+      position: relative;
+      height: 335px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+      animation: floatY 3.6s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .screen-card {
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 253, 247, 0.97);
+      color: #13302d;
+      border-radius: 18px;
+      padding: 12px 14px;
+      border: 2px solid var(--gold);
+      text-align: center;
+    }
+
+    .screen-card .ipk-mini {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0e3a33;
+      line-height: 1.1;
+    }
+
+    .screen-card .pred-mini {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--gold);
+      color: var(--gold-text);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .floating-token {
+      position: absolute;
+      right: -28px;
+      bottom: 84px;
+      width: 106px;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
+      transform: rotate(8deg);
+      animation: floatCard 4.2s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    .floating-logo-pill {
+      position: absolute;
+      left: -34px;
+      top: 52px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 43, 40, 0.94);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+    }
+
+    .floating-logo-pill img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    .floating-logo-pill div { line-height: 1.15; }
+    .floating-logo-pill strong { display: block; font-size: 0.8rem; color: var(--ivory); }
+    .floating-logo-pill span { font-size: 0.68rem; color: var(--gold); font-weight: 700; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-head p { color: var(--ink-muted); font-size: 0.98rem; }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, rgba(19, 59, 54, 0.9) 0%, rgba(13, 41, 38, 0.95) 100%);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(247, 200, 70, 0.14);
+      border: 1px solid rgba(247, 200, 70, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--gold);
+    }
+
+    .feature-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--ivory); }
+    .feature-card p { font-size: 0.92rem; color: var(--ink-muted); }
+
+    /* Characters Showcase */
+    .characters-section {
+      background: linear-gradient(180deg, rgba(16, 51, 47, 0.5) 0%, rgba(11, 34, 32, 0.95) 100%);
+      border-top: 1px solid rgba(40, 185, 146, 0.16);
+      border-bottom: 1px solid rgba(40, 185, 146, 0.16);
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .char-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .char-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 18px 44px rgba(247, 200, 70, 0.14);
+    }
+
+    .char-card:hover { transform: translateY(-5px); }
+
+    .char-stage {
+      position: relative;
+      height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(11, 34, 32, 0.25) 0%, rgba(11, 34, 32, 0.85) 100%),
+        url("assets2/background/Classroom.png") center/cover no-repeat;
+    }
+
+    .char-card.featured .char-stage {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(247, 200, 70, 0.35), transparent 62%),
+        linear-gradient(180deg, rgba(13, 35, 58, 0.4) 0%, rgba(11, 34, 32, 0.92) 100%),
+        url("assets2/background/Rooftop.png") center/cover no-repeat;
+    }
+
+    .char-stage img {
+      height: 92%;
+      object-fit: contain;
+      object-position: top center;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .char-stage img.crop-upper {
+      height: 155%;
+      transform: translateY(34%);
+    }
+
+    .char-body { padding: 20px 22px 24px; }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: rgba(40, 185, 146, 0.2);
+      color: #6df0ca;
+    }
+
+    .char-card.featured .role-tag {
+      background: rgba(247, 200, 70, 0.22);
+      color: var(--gold);
+    }
+
+    .char-body h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .char-body p { font-size: 0.9rem; color: var(--ink-muted); }
+
+    /* Interactive IPK & Token Card Section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .panel-ivory {
+      background: var(--ivory);
+      color: #13302d;
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel-ivory h3 { font-size: 1.35rem; margin-bottom: 6px; color: #0e2b28; }
+    .panel-ivory .sub { color: #3d5d57; font-size: 0.92rem; margin-bottom: 22px; }
+
+    .ipk-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #eef7f3;
+      border: 1.5px solid rgba(29, 150, 118, 0.28);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .ipk-score {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #0e3a33;
+      line-height: 1;
+    }
+
+    .ipk-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--gold);
+      color: var(--gold-text);
+      transition: all 0.2s ease;
+    }
+
+    .slider-wrap label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #19423c;
+      margin-bottom: 8px;
+    }
+
+    .slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .grade-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: #2b4d47;
+    }
+
+    .grade-legend div {
+      background: #f5faf7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid rgba(29, 150, 118, 0.16);
+    }
+
+    .panel-token {
+      background: linear-gradient(155deg, #133c37 0%, #0a1f1d 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .panel-token img {
+      width: 168px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+      transition: transform 0.28s ease;
+    }
+
+    .panel-token:hover img { transform: translateY(-6px) rotate(-2deg) scale(1.03); }
+    .panel-token h3 { font-size: 1.35rem; color: var(--gold); margin-bottom: 10px; }
+    .panel-token p { color: var(--ivory-muted); font-size: 0.94rem; max-width: 360px; }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--gold-text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .step-card p { font-size: 0.9rem; color: var(--ink-muted); }
+
+    /* Credits / Team */
+    .team-box {
+      background: linear-gradient(160deg, rgba(19, 60, 55, 0.92) 0%, rgba(11, 34, 32, 0.98) 100%);
+      border: 2px solid rgba(247, 200, 70, 0.55);
+      border-radius: 28px;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .team-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .member-card {
+      background: rgba(255, 253, 247, 0.06);
+      border: 1px solid rgba(40, 185, 146, 0.35);
+      border-radius: 16px;
+      padding: 18px 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .member-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--gold));
+      color: var(--gold-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .member-card strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ivory);
+      line-height: 1.3;
+    }
+
+    /* Final CTA Banner */
+    .cta-banner {
+      margin-top: 32px;
+      background: linear-gradient(120deg, #165245 0%, #0f3430 60%, #1d4a43 100%);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 42px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); margin-bottom: 6px; }
+    .cta-banner p { color: var(--ivory-muted); max-width: 560px; }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 46px;
+      border-top: 1px solid rgba(40, 185, 146, 0.16);
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Download Toast */
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 200;
+      background: #103530;
+      color: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 360px;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotate(8deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .split-grid { grid-template-columns: 1fr; }
+      .hero-visual { margin-top: 24px; }
+      .features-grid, .char-grid, .steps-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .features-grid, .char-grid, .steps-grid { grid-template-columns: 1fr; }
+      .specs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .floating-logo-pill { left: -6px; top: 14px; }
+      .floating-token { right: -8px; width: 88px; }
+      .cta-banner { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets2/ui/kelompok1_studio_logo.png" alt="Logo Kelompok 1 Studio" />
+        <div class="brand-text">
+          <span class="brand-title">Kampus Kata</span>
+          <span class="brand-sub">Kelompok 1 Studio</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#fitur">Fitur</a>
+        <a href="#karakter">Karakter</a>
+        <a href="#ipk">Sistem IPK</a>
+        <a href="#instal">Cara Instal</a>
+        <a href="#kredit">Kelompok 1</a>
+      </nav>
+      <a href="build/android/KampusKata-Kelompok1.apk" download="KampusKata-Kelompok1.apk" class="btn btn-gold download-trigger">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download APK
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9,8.6"/></svg>
+            Android Edition • v1.0.0
+          </div>
+          <h1>Dari Maba Sampai <span>Sarjana Cum Laude.</span></h1>
+          <p class="hero-desc">
+            Ikuti perjalanan <strong>Raka</strong> bersama <strong>Bu Maya</strong> menaklukkan 8 semester teka-teki istilah IT! Lengkap dengan narasi alur cerita, animasi karakter berbicara, <strong>Kartu Token Skip Semester</strong>, sistem <strong>IPK &amp; Predikat Kelulusan</strong>, hingga perayaan <strong>Wisuda Sarjana IT</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="build/android/KampusKata-Kelompok1.apk" download="KampusKata-Kelompok1.apk" class="btn btn-gold btn-lg download-trigger">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download APK Android (81 MB)
+            </a>
+            <a href="#fitur" class="btn btn-outline btn-lg">
+              Lihat Fitur Game
+            </a>
+          </div>
+          <div class="specs-row">
+            <div class="spec-chip"><strong>Gratis</strong><small>Full 8 Semester</small></div>
+            <div class="spec-chip"><strong>Offline</strong><small>Tanpa Internet</small></div>
+            <div class="spec-chip"><strong>81.06 MB</strong><small>Signed APK</small></div>
+            <div class="spec-chip"><strong>ARM64/v7</strong><small>Android 7.0+</small></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-logo-pill">
+            <img src="assets2/ui/kelompok1_studio_logo.png" alt="Kelompok 1 Studio" />
+            <div>
+              <strong>Kelompok 1 Studio</strong>
+              <span>Official Release</span>
+            </div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="screen-top-tag">Sidang Terbuka Wisuda Sarjana IT</div>
+              <div class="screen-stage">
+                <img src="assets2/ui/sunburst_glow.png" alt="" class="sunburst-spin" />
+                <img src="assets2/characters/malemc/Male_graduate.png" alt="Raka Wisuda Sarjana IT" class="grad-hero-img" />
+              </div>
+              <div class="screen-card">
+                <div style="font-size:0.7rem; font-weight:700; color:#4b6b64; letter-spacing:0.06em;">INDEKS PRESTASI KUMULATIF</div>
+                <div class="ipk-mini">4.00</div>
+                <span class="pred-mini">CUMLAUDE (DENGAN PUJIAN)</span>
+              </div>
+            </div>
+          </div>
+
+          <img src="assets2/ui/skip_token_card.png" alt="Kartu Token Skip Semester" class="floating-token" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Fitur Unggulan</span>
+          <h2>Pengalaman Kuliah IT dalam Genggaman</h2>
+          <p>Dirancang khusus untuk layar portrait Android dengan visual novel kampus, audio lengkap, dan gameplay yang mengalir mulus antar semester.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>
+            </div>
+            <h3>Narasi Cerita &amp; 8 Semester IT</h3>
+            <p>Setiap semester dibuka dengan narasi perjalanan Raka, mencakup 40 istilah IT dari Dasar Komputer hingga Rekayasa Perangkat Lunak.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="3" height="6" rx="1.5"/><rect x="10.5" y="5" width="3" height="14" rx="1.5"/><rect x="18" y="8" width="3" height="8" rx="1.5"/></svg>
+            </div>
+            <h3>Animasi Karakter Berbicara</h3>
+            <p>Bu Maya dan Raka tampil hidup dengan animasi lip-sync gerak mulut, fokus sorotan cahaya, ekspresi dinamis, dan suara blip bicara.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><path d="M10 9l3 3-3 3"/></svg>
+            </div>
+            <h3>Kartu Token Skip Semester</h3>
+            <p>Tersedia 2 Kartu Token Emas eksklusif untuk langsung meluluskan semester yang sulit tanpa menghentikan laju kuliahmu.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3M12 14v4M8.5 21h7"/></svg>
+            </div>
+            <h3>Sistem IPK &amp; Predikat Cum Laude</h3>
+            <p>Persentase akurasi jawaban menentukan IPK akhir (0.00–4.00) beserta predikat resmi dari Kurang Memuaskan hingga Cum Laude.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 2,8.5 12,14 22,8.5"/><path d="M6 11v5.2c0 1.6 2.7 3 6 3s6-1.4 6-3V11"/><path d="M21 9v6"/></svg>
+            </div>
+            <h3>Reward Wisuda Spektakuler</h3>
+            <p>Tuntaskan 8 semester untuk membuka panggung wisuda Raka mengenakan toga lengkap, meriam konfeti, dan transkrip ijazah.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+            </div>
+            <h3>12 Efek Suara &amp; Musik LoFi</h3>
+            <p>Dilengkapi backsound LoFi santai dan 12 efek suara mulai dari ketikan huruf, hint, kartu token, hingga fanfare wisuda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Characters -->
+    <section id="karakter" class="characters-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Karakter &amp; Reward Akhir</span>
+          <h2>Kenali Teman Perjalanan Kuliahmu</h2>
+          <p>Selesaikan seluruh semester dengan nilai terbaik untuk membuka tampilan spesial Raka saat hari Wisuda!</p>
+        </div>
+
+        <div class="char-grid">
+          <div class="char-card">
+            <div class="char-stage">
+              <img src="assets2/characters/Guru/03 Å╬èþ.png" alt="Bu Maya Dosen IT" class="crop-upper" />
+            </div>
+            <div class="char-body">
+              <span class="role-tag">Dosen Pembimbing</span>
+              <h3>Bu Maya</h3>
+              <p>Dosen ramah yang selalu memandu setiap materi semester, memberi petunjuk soal, dan bereaksi secara ekspresif terhadap jawabanmu.</p>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="char-stage">
+              <img src="assets2/characters/malemc/Male.png" alt="Raka Mahasiswa IT" class="crop-upper" />
+            </div>
+            <div class="char-body">
+              <span class="role-tag">Protagonis • Mahasiswa IT</span>
+              <h3>Raka</h3>
+              <p>Mahasiswa baru yang bertekad menaklukkan delapan semester dunia teknologi informasi dengan laptop andalannya.</p>
+            </div>
+          </div>
+
+          <div class="char-card featured">
+            <div class="char-stage">
+              <img src="assets2/characters/malemc/Male_graduate.png" alt="Raka Wisuda Sarjana IT" />
+            </div>
+            <div class="char-body">
+              <span class="role-tag">Reward Akhir • S.Kom</span>
+              <h3>Raka — Edisi Wisuda</h3>
+              <p>Reward eksklusif setelah lulus 8 semester! Hadir lengkap dengan toga wisuda, medali emas, ijazah, dan tombol lempar konfeti.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive IPK Simulator + Token Card -->
+    <section id="ipk">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Mekanik Akademik</span>
+          <h2>Simulasi IPK &amp; Kartu Skip Semester</h2>
+          <p>Geser persentase akurasi di bawah ini untuk melihat bagaimana nilai IPK dan predikat wisudamu dihitung otomatis di dalam game.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel-ivory">
+            <h3>Kalkulator Predikat IPK</h3>
+            <p class="sub">Semakin akurat jawabanmu di tiap semester, semakin tinggi IPK akhir yang tertera di ijazah wisuda.</p>
+
+            <div class="ipk-display">
+              <div>
+                <div style="font-size:0.76rem; font-weight:700; color:#44665f; text-transform:uppercase;">Estimasi IPK</div>
+                <div class="ipk-score" id="sim-ipk">4.00</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="ipk-badge" id="sim-badge">CUMLAUDE (DENGAN PUJIAN)</span>
+              </div>
+            </div>
+
+            <div class="slider-wrap">
+              <label for="acc-slider">
+                <span>Persentase Akurasi Jawaban</span>
+                <span id="sim-acc">100%</span>
+              </label>
+              <input id="acc-slider" type="range" min="25" max="100" value="100" />
+            </div>
+
+            <div class="grade-legend">
+              <div><strong>&gt; 3.50</strong> — Cum Laude</div>
+              <div><strong>3.01 – 3.50</strong> — Sangat Memuaskan</div>
+              <div><strong>2.76 – 3.00</strong> — Memuaskan</div>
+              <div><strong>2.00 – 2.75</strong> — Cukup (&lt;2.00 Kurang)</div>
+            </div>
+          </div>
+
+          <div class="panel-token">
+            <img src="assets2/ui/skip_token_card.png" alt="Kartu Token Skip Semester" />
+            <h3>Kartu Token Skip Semester</h3>
+            <p>Mentok di istilah jaringan atau keamanan siber? Aktifkan 1 dari 2 <strong>Kartu Token Emas</strong> langsung dari Peta Semester atau ruang kelas untuk lulus instan dan lanjut ke semester berikutnya!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Guide -->
+    <section id="instal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Panduan Instalasi</span>
+          <h2>Cara Pasang di HP Android</h2>
+          <p>Hanya butuh kurang dari satu menit untuk mulai bermain secara offline di perangkat Android.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download File APK</h3>
+            <p>Ketuk tombol <strong>Download APK Android</strong> di halaman ini untuk mengunduh file <code>KampusKata-Kelompok1.apk</code> (81.06 MB).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Izinkan Instalasi</h3>
+            <p>Buka file APK dari notifikasi atau File Manager. Jika diminta sistem Android, aktifkan opsi <em>Izinkan dari sumber ini</em>.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Mulai Kuliah &amp; Wisuda</h3>
+            <p>Ketuk <strong>Instal</strong>, lalu buka ikon <strong>Kampus Kata</strong> berlogo Kelompok 1 Studio di layar utama HP kamu!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Credits -->
+    <section id="kredit">
+      <div class="container">
+        <div class="team-box">
+          <img src="assets2/ui/kelompok1_studio_logo.png" alt="Kelompok 1 Studio" class="team-logo" />
+          <div class="section-kicker" style="display:block; margin-bottom:4px;">Kredit Pengembang</div>
+          <h2 style="font-size:2rem; font-weight:800;">Kelompok 1</h2>
+          <p style="color:var(--ink-muted); margin-top:6px;">Dikembangkan dengan Godot Engine 4.7 oleh tim Kelompok 1 Studio.</p>
+
+          <div class="team-grid">
+            <div class="member-card">
+              <div class="member-avatar">MR</div>
+              <strong>Muhammad Rifaldi</strong>
+            </div>
+            <div class="member-card">
+              <div class="member-avatar">MA</div>
+              <strong>Muhammad Arifin Ikhsan</strong>
+            </div>
+            <div class="member-card">
+              <div class="member-avatar">MH</div>
+              <strong>M.Hafiz ilmi</strong>
+            </div>
+            <div class="member-card">
+              <div class="member-avatar">PS</div>
+              <strong>Putri sal sabila</strong>
+            </div>
+            <div class="member-card">
+              <div class="member-avatar">AF</div>
+              <strong>Ahmat Faisal</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="cta-banner">
+          <div>
+            <h2>Siap Meraih Gelar Sarjana IT Cum Laude?</h2>
+            <p>Unduh <strong>Kampus Kata v1.0.0</strong> sekarang dan bantu Raka menuntaskan 8 semester menuju panggung wisuda!</p>
+          </div>
+          <a href="build/android/KampusKata-Kelompok1.apk" download="KampusKata-Kelompok1.apk" class="btn btn-gold btn-lg download-trigger">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK (81.06 MB)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Kampus Kata</strong> • Versi 1.0.0 Android • &copy; 2026 Kelompok 1 Studio</p>
+    </div>
+  </footer>
+
+  <!-- Download Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f7c846" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <div>
+      <strong style="display:block; font-size:0.9rem;">Unduhan APK Dimulai!</strong>
+      <span style="font-size:0.78rem; color:#bfe0d5;">File <code>KampusKata-Kelompok1.apk</code> sedang diunduh.</span>
+    </div>
+  </div>
+
+  <script>
+    // Interactive IPK Simulator matching scripts/course.gd formula
+    const slider = document.getElementById("acc-slider");
+    const ipkEl = document.getElementById("sim-ipk");
+    const accEl = document.getElementById("sim-acc");
+    const badgeEl = document.getElementById("sim-badge");
+
+    function updateSim() {
+      const pct = Number(slider.value);
+      const gpa = Math.round((pct / 100) * 4 * 100) / 100;
+      accEl.textContent = pct + "%";
+      ipkEl.textContent = gpa.toFixed(2);
+
+      if (gpa > 3.5) {
+        badgeEl.textContent = "CUMLAUDE (DENGAN PUJIAN)";
+        badgeEl.style.background = "#f7c846";
+        badgeEl.style.color = "#362204";
+      } else if (gpa >= 3.01) {
+        badgeEl.textContent = "SANGAT MEMUASKAN";
+        badgeEl.style.background = "#1d9676";
+        badgeEl.style.color = "#ffffff";
+      } else if (gpa >= 2.76) {
+        badgeEl.textContent = "MEMUASKAN";
+        badgeEl.style.background = "#2a7cc3";
+        badgeEl.style.color = "#ffffff";
+      } else if (gpa >= 2.0) {
+        badgeEl.textContent = "CUKUP";
+        badgeEl.style.background = "#d5dfd9";
+        badgeEl.style.color = "#1f3834";
+      } else {
+        badgeEl.textContent = "KURANG MEMUASKAN";
+        badgeEl.style.background = "#e06060";
+        badgeEl.style.color = "#ffffff";
+      }
+    }
+
+    slider.addEventListener("input", updateSim);
+    updateSim();
+
+    // Toast feedback on APK download click
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    document.querySelectorAll(".download-trigger").forEach((el) => {
+      el.addEventListener("click", () => {
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+      });
+    });
+  </script>
+</body>
+</html>
